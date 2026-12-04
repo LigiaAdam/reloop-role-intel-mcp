@@ -1,5 +1,9 @@
 #!/usr/bin/env node
-// ReLoop.me Role Intel MCP server — VERSION 1.1.4 (10 Nov 2026)
+// ReLoop.me Role Intel MCP server — VERSION 1.1.5 (5 Dec 2026)
+// v1.1.5: read_job_ad description names the full read "Full Role Read" (replaces the dropped name "Role-Demand Brief");
+//   README the same. Quick check timing '15 to 30 seconds' (was 'about 15 seconds'; same wording as api.reloop.me and the
+//   hosted MCP since 5 Dec). The x-reloop-client header reads mcp/1.1.5 (it follows VERSION). No change to tools,
+//   inputs, outputs, endpoints or limits. Everything below from 1.1.4 is preserved.
 // v1.1.4: (1) daily-limit answers tell the agent to STOP: on 10 Nov one MCP client called quick_check_job_ad 37 times in
 //   30 seconds after its daily limit, because the error read like a temporary failure. A 429 or a limit_* code now returns
 //   'daily limit reached, do not call again today' plus what to do instead. (2) Tool descriptions say when to call the
@@ -27,7 +31,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 
-const VERSION = '1.1.4';
+const VERSION = '1.1.5';
 const BASE = (process.env.RELOOP_API_BASE || 'https://api.reloop.me').replace(/\/+$/, '');
 const KEY = process.env.RELOOP_API_KEY || '';
 const UA = 'reloop-role-intel-mcp/' + VERSION;
@@ -69,7 +73,7 @@ const server = new McpServer({ name: 'reloop-role-intel', version: VERSION });
 
 server.registerTool('quick_check_job_ad', {
   title: 'Quick check a job ad (ReLoop.me, free, no key)',
-  description: 'Read between the lines of a job ad to see the bigger picture, in about 15 seconds. ' +
+  description: 'Read between the lines of a job ad to see the bigger picture, in 15 to 30 seconds. ' +
     'CALL IT when you have a job ad and need to know what the role really asks for before acting on it: before applying (or applying for someone), ' +
     'when comparing several ads, or when you need structured role context instead of re-reading the ad. ' +
     'DO NOT call it to rank, screen or reject candidates, to get a salary figure, or on text that is not a job ad. ' +
@@ -90,7 +94,7 @@ server.registerTool('quick_check_job_ad', {
 
 server.registerTool('read_job_ad', {
   title: 'Full read of a job ad (ReLoop.me Role Intel)',
-  description: 'Submits one job ad for a full ReLoop.me capability intelligence read (a Role-Demand Brief): the calibrated level, the capabilities the role ' +
+  description: 'Submits one job ad for a full ReLoop.me capability intelligence read (a Full Role Read): the calibrated level, the capabilities the role ' +
     'demands with evidence from the ad, operating style on up to 10 axes, requirement inflation and engagement type. No salary range: estimated pay ranges are only in the full Role Intel report (https://www.reloop.me/role-intel). ' +
     'A full read takes 5–8 minutes, so this tool returns a read_id at once; call get_read with it after about 6 minutes. ' +
     'Needs RELOOP_API_KEY (free sandbox key returns a sample read immediately; live keys are billed EUR 3 per delivered read from a prepaid balance; held or failed reads are not charged). ' +
@@ -125,4 +129,4 @@ server.registerTool('get_read', {
 });
 
 await server.connect(new StdioServerTransport());
-// ReLoop.me Role Intel MCP server — VERSION 1.1.4 END
+// ReLoop.me Role Intel MCP server — VERSION 1.1.5 END

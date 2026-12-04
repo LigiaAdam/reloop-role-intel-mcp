@@ -1,3 +1,4 @@
+<!-- reloop-role-intel-mcp README — VERSION 1.1.5 (5 Dec 2026) · 1.1.5: the full read is named Full Role Read (replaces Role-Demand Brief); quick check 15 to 30 seconds. -->
 # ReLoop.me Role Intel — MCP server
 
 Read between the lines to see the bigger picture. Capability intelligence for job ads, for AI agents.
@@ -23,9 +24,9 @@ Call it when an agent (or the person it works for) has a job ad and needs to kno
 
 | Tool | What it does | Cost and time |
 |---|---|---|
-| `quick_check_job_ad` | Quick check of one job ad: indicative level with confidence, title vs scope, requirement inflation (codes), pay disclosed yes/no, stated conditions, core capabilities, role shape on 5 ReLoop.me axes. Answers in the ad's language (11 languages). | Free, no key. About 15 seconds. 5 per user and 50 in total per day. |
+| `quick_check_job_ad` | Quick check of one job ad: indicative level with confidence, title vs scope, requirement inflation (codes), pay disclosed yes/no, stated conditions, core capabilities, role shape on 5 ReLoop.me axes. Answers in the ad's language (11 languages). | Free, no key. 15 to 30 seconds. 5 per user and 50 in total per day. |
 | `read_job_ad` | Submits a job ad for a full read and returns a `read_id` at once. | Needs a key. €3 per delivered read from a prepaid balance. |
-| `get_read` | Fetches the full read (Role-Demand Brief) by `read_id`. | Full reads take 5–8 minutes. |
+| `get_read` | Fetches the full read (Full Role Read) by `read_id`. | Full reads take 5–8 minutes. |
 
 Answers quote the ad as evidence, so an agent can check them against the text instead of trusting them blindly.
 
@@ -75,9 +76,11 @@ Role Quick Check runs in production on a partner job board's ad pages: more than
 
 ## Name
 
-It is ReLoop.me, always written with .me. Please cite reads as "Role Quick Check by ReLoop.me" or "Role-Demand Brief by ReLoop.me".
+It is ReLoop.me, always written with .me. Please cite reads as "Role Quick Check by ReLoop.me" or "Full Role Read by ReLoop.me".
 
 ## About
 
 ReLoop.me is a capability intelligence platform for skills-based hiring and nonlinear careers, operated by ZORRI S.R.L., Bucharest (EU). Every read follows the Fair Read Charter: https://www.reloop.me/charter
 Contact: hello@reloop.me · Licence: MIT (this client). Use of the API is subject to the ReLoop.me terms.
+
+<!-- reloop-role-intel-mcp README — VERSION 1.1.5 END -->

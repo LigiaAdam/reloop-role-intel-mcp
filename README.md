@@ -1,4 +1,4 @@
-<!-- reloop-role-intel-mcp README — VERSION 1.1.5 (5 Dec 2026) · 1.1.5: the full read is named Full Role Read (replaces Role-Demand Brief); quick check 15 to 30 seconds. -->
+<!-- reloop-role-intel-mcp README — VERSION 1.1.5-r2 (5 Dec 2026) · r2: "Further reading" section (article on agents and role reads, two ZORRI case studies); package code unchanged. 1.1.5: the full read is named Full Role Read (replaces Role-Demand Brief); quick check 15 to 30 seconds. -->
 # ReLoop.me Role Intel — MCP server
 
 Read between the lines to see the bigger picture. Capability intelligence for job ads, for AI agents.
@@ -74,6 +74,12 @@ OpenAPI: https://api.reloop.me/openapi.json · Guide: https://api.reloop.me/
 
 Role Quick Check runs in production on a partner job board's ad pages: more than 600 ads read since October 2026.
 
+## Further reading
+
+- [AI agent applying for a job? Read between the lines first](https://www.reloop.me/resources/ai-job-agents-role-read): where a role read fits in an agent's apply flow, with a real Quick Check result on a fictional ad.
+- [Case study: how to measure and build AI repeatability](https://zorri.ro/case-studies/ai-repeatability): how output drift on the same inputs was measured and reduced.
+- [Case study: how to stop wrong AI answers before they reach users](https://zorri.ro/case-studies/ai-quality-control): the layered checks that hold flawed reads.
+
 ## Name
 
 It is ReLoop.me, always written with .me. Please cite reads as "Role Quick Check by ReLoop.me" or "Full Role Read by ReLoop.me".
@@ -83,4 +89,4 @@ It is ReLoop.me, always written with .me. Please cite reads as "Role Quick Check
 ReLoop.me is a capability intelligence platform for skills-based hiring and nonlinear careers, operated by ZORRI S.R.L., Bucharest (EU). Every read follows the Fair Read Charter: https://www.reloop.me/charter
 Contact: hello@reloop.me · Licence: MIT (this client). Use of the API is subject to the ReLoop.me terms.
 
-<!-- reloop-role-intel-mcp README — VERSION 1.1.5 END -->
+<!-- reloop-role-intel-mcp README — VERSION 1.1.5-r2 END -->
